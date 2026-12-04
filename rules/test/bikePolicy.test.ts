@@ -32,6 +32,16 @@ describe('route rules', () => {
   });
 });
 
+describe('Hellenic Train', () => {
+  it('a paid bike ticket on the IC trains with a luggage van, bagged on other IC, free on suburban and regional', () => {
+    expect(trainBikePolicy('IC56', 'Hellenic Train')).toBe('reservation');
+    expect(trainBikePolicy('521', 'Hellenic Train')).toBe('reservation');
+    expect(trainBikePolicy('IC70', 'Hellenic Train')).toBe('disassembled');
+    expect(trainBikePolicy('305', 'Hellenic Train')).toBe('assembled');
+    expect(trainBikePolicy('1317', 'Hellenic Train')).toBe('assembled');
+  });
+});
+
 describe('country rule', () => {
   it('a train with both ends in Great Britain books a space', () =>
     expect(legBikePolicy({ line: 'Avanti West Coast', agency: 'Avanti West Coast', from: 'London Euston', to: 'Glasgow Central', fromLat: 51.528, fromLng: -0.134, toLat: 55.86, toLng: -4.258 })).toBe('reservation'));

@@ -68,6 +68,20 @@ const RULES: PolicyRule[] = [
   // mainline trains are bagged only: a built bike must not count on them.
   { re: /\byht\b/i,                                                 policy: 'disassembled' },
   { re: /^\d+\s+tcdd\b/i,                                           policy: 'disassembled' },
+  // Hellenic Train (hellenictrain.gr, "Transport of Bicycles and Micromobility
+  // Devices", read 4 Dec 2026). A built bike on a long-distance train only on
+  // those with a luggage van: IC50, IC51, IC56, IC57 (Athens-Thessaloniki) and
+  // 520, 521 (Athens-Lianokladi), 5 euros a bike bought at a station ticket
+  // office, five a train, as capacity allows. Other IC trains: no built bike.
+  // Free on the suburban and regional lines (Piraeus-Kiato, Kiato-Aigio,
+  // Athens-Chalkida, Piraeus-Airport, Patras-Rio, Thessaloniki-Larissa and the
+  // rest), two to four a coach, never between the seats. No e-bikes on any
+  // train; none at all on the Pelion and Kalavryta tourist railways, which the
+  // feed does not seem to carry. The feed codes IC trains "IC56" and the rest
+  // by number, agency "Hellenic Train".
+  { re: /^(ic\s*5[0167]|52[01])\s+hellenic train$/i,                 policy: 'reservation' },
+  { re: /^ic\s*\d+\s+hellenic train$/i,                             policy: 'disassembled' },
+  { re: /^\d+\s+hellenic train$/i,                                  policy: 'assembled' },
   // CP's Alfa Pendular: a bike only fully disassembled and packed as hand
   // luggage (Ed, 5 Nov 2026). The feed codes it AP; anchored on CP.
   { re: /^ap(\s+\d+)?\s+cp\b/i,                                     policy: 'disassembled' },
