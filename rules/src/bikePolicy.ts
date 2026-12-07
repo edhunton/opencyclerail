@@ -52,6 +52,8 @@ const RULES: PolicyRule[] = [
   { re: /^(alvia|intercity)(\s+\d+)?\s+renfe\b/i,                   policy: 'disassembled' },
   { re: /\bfreccia(rossa|argento|bianca)?\b/i,                      policy: 'disassembled' }, // Trenitalia Frecce
   { re: /\bf[rab]\s*\d{4}\b/i,                                      policy: 'disassembled' }, // the same trains as the feed codes them: FR 8807, FA, FB
+  // and with no number at all, as one feed sends them (FR Milano to Torino, Dec 2026; Ed, 7 Dec 2026)
+  { re: /^f[rab](\s*\d+)?\s+trenitalia\b/i,                      policy: 'disassembled' },
   { re: /\bitalo\b/i,                                               policy: 'disassembled' }, // Italo (NTV): folding bikes only; italotreno.com (21 Nov 2026) says nothing of a dismantled bike in a bag
   // DB ICE 10–19 are the Brussels–Cologne–Frankfurt ICE 3 sets, which have no
   // bicycle spaces at all (bike carriage on ICE is ICE 4 / ICE T / ICE 1 only).

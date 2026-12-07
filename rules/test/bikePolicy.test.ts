@@ -14,6 +14,10 @@ describe('line rules', () => {
     expect(trainBikePolicy('ALVIA 04073', 'Renfe')).toBe('disassembled');
     expect(trainBikePolicy('MD 18021', 'Renfe')).toBe('assembled');
   });
+  it('a Frecciarossa with no number is still bagged only', () => {
+    expect(trainBikePolicy('FR', 'Trenitalia')).toBe('disassembled');
+    expect(trainBikePolicy('FR 9615', 'Trenitalia')).toBe('disassembled');
+  });
   it('a train nobody has placed is unknown, not fine', () => expect(trainBikePolicy('XYZ 1', 'Some Railway')).toBe('unknown'));
 });
 

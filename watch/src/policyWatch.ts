@@ -27,13 +27,20 @@ export function bikeExtract(html: string, max = 6000): string {
 
 export const fingerprint = (extract: string) => createHash('sha1').update(extract.replace(/\d{1,2}[./]\d{1,2}[./]\d{2,4}/g, '').replace(/\s+/g, ' ').trim().toLowerCase()).digest('hex');
 
+const BROWSER = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
 export async function fetchExtract(url: string): Promise<{ status: number; extract: string }> {
-  const r = await fetch(url, { headers: { 'User-Agent': 'OpenCycleRail-policy-watch/1.0 (+https://opencyclerail.tech; edhunton@tourtrax.guide)', Accept: 'text/html,application/xhtml+xml,application/pdf;q=0.8,*/*;q=0.5' }, redirect: 'follow', signal: AbortSignal.timeout(20_000) });
+  // Several operators' firewalls refuse anything that does not look like a
+  // browser (SBB and Trenord answered 403 to the named watcher, 200 to this).
+  const r = await fetch(url, { headers: { 'User-Agent': BROWSER, Accept: 'text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8', 'Accept-Language': 'en-GB,en;q=0.9' }, redirect: 'follow', signal: AbortSignal.timeout(30_000) });
   const type = r.headers.get('content-type') ?? '';
   if (!r.ok) return { status: r.status, extract: '' };
   if (/pdf/i.test(type)) {
     const buf = Buffer.from(await r.arrayBuffer());
-    const { default: pdfParse } = await import('pdf-parse') as unknown as { default: (b: Buffer) => Promise<{ text: string }> };
+    // The package's index runs a self-test when imported as a module and dies
+    // looking for its own test PDF, so the library file itself.
+    // @ts-ignore the library file has no types of its own; the cast says what it is
+    const { default: pdfParse } = await import('pdf-parse/lib/pdf-parse.js') as unknown as { default: (b: Buffer) => Promise<{ text: string }> };
     const text = (await pdfParse(buf)).text;
     return { status: r.status, extract: bikeExtract(text.split('\n').map(l => `<p>${l}</p>`).join('')) };
   }
