@@ -1,5 +1,5 @@
 // Open Cycle Rail: bicycle carriage rules for European trains, as code.
-// Copyright (c) 2026 emhmedia. Licence: see ../LICENSE in this package.
+// Copyright (c) 2026 Edward Hunton. Licence: see ../LICENSE in this package.
 //
 // This file is the same resolver that runs inside TourTrax and
 // opencyclerail.tech, kept in step by hand until the planner is released. The

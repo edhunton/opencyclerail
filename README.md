@@ -49,4 +49,4 @@ only, three per train, not in July) live in thirty-odd operators' PDFs. This
 dataset is the conditional model that field lacks, and the planner is the
 proof it can be used.
 
-Built by the makers of [TourTrax](https://tourtrax.guide). A project of emhmedia, all rights reserved in the code. Contact: hello@opencyclerail.org
+Built by the makers of [TourTrax](https://tourtrax.guide). Run by Edward Hunton, trading as TourTrax. All rights reserved in the code. Contact: hello@opencyclerail.org
